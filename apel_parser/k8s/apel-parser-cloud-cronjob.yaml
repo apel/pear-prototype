@@ -47,6 +47,8 @@ spec:
                     secretKeyRef:
                       name: monit-datasources-creds
                       key: api
+                - name: MONIT_AUTHORIZATION_TYPE
+                  value: "Bearer"
                 - name: MONIT_DATASOURCES_TOKEN
                   valueFrom:
                     secretKeyRef:

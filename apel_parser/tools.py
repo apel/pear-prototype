@@ -113,6 +113,7 @@ def fetch_historical_topology(
         "INFLUXDB_DATABASE": constants.INFLUXDB_DATABASE,
         "INFLUXDB_MEASUREMENT": constants.INFLUXDB_MEASUREMENT,
         "MONIT_DATASOURCES_API": constants.MONIT_DATASOURCES_API,
+        "MONIT_AUTHORIZATION_TYPE": constants.MONIT_AUTHORIZATION_TYPE,
         "MONIT_DATASOURCES_TOKEN": constants.MONIT_DATASOURCES_TOKEN,
     }
     if missing_config := [name for name, value in required_config.items() if not value]:
@@ -146,7 +147,7 @@ def fetch_historical_topology(
             params={"db": constants.INFLUXDB_DATABASE, "q": query},
             headers={
                 "Accept": "application/csv",
-                "Authorization": f"Bearer {constants.MONIT_DATASOURCES_TOKEN}",
+                "Authorization": f"{constants.MONIT_AUTHORIZATION_TYPE} {constants.MONIT_DATASOURCES_TOKEN}",
             },
             timeout=constants.MONIT_REQUEST_TIMEOUT_SECONDS,
             stream=True,
